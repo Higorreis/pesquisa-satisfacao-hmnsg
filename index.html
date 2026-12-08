@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123c34" />
+    <title>Pesquisa de Satisfação HMNSG</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img id="logo" alt="Logo do HMNSG" hidden />
+        <div>
+          <p class="eyebrow">Hospital HMNSG</p>
+          <h1>Pesquisa de Satisfação</h1>
+        </div>
+      </div>
+      <p class="lede">A sua opinião é muito importante para nós!</p>
+      <div class="progress" aria-hidden="true">
+        <span id="progress-bar"></span>
+      </div>
+      <p class="step-label" id="step-label">Pergunta 1 de 18</p>
+    </header>
+
+    <main>
+      <form id="survey" novalidate>
+        <section class="card" data-step="0">
+          <h2>Identificação</h2>
+          <label class="field">
+            <span>Nome:</span>
+            <input type="text" name="nome" autocomplete="name" required maxlength="120" />
+          </label>
+          <label class="field">
+            <span>Telefone:</span>
+            <input type="tel" name="telefone" autocomplete="tel" inputmode="tel" required maxlength="20" />
+          </label>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="1" data-choice="setor" hidden>
+          <h2>Em qual setor você foi atendido?</h2>
+          <label class="field search">
+            <span class="sr-only">Buscar setor</span>
+            <input type="search" id="setor-busca" placeholder="Buscar setor" autocomplete="off" />
+          </label>
+          <div class="choices" id="setor"></div>
+          <p class="hint empty-setor" id="setor-vazio" hidden>Nenhum setor com esse nome.</p>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="2" data-choice="opiniao" hidden>
+          <h2>Qual a sua opinião sobre nossos serviços?</h2>
+          <div class="choices scale" id="opiniao"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="3" data-choice="tempo" hidden>
+          <h2>Quanto tempo você demorou para ser atendido?</h2>
+          <div class="choices" id="tempo"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="4" data-choice="recepcao" hidden>
+          <h2>Como você classifica o atendimento da recepção?</h2>
+          <div class="choices scale" id="recepcao"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="5" data-choice="alimentacao" hidden>
+          <h2>Como você classifica a alimentação?</h2>
+          <div class="choices scale" id="alimentacao"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="6" data-choice="enfermagem" hidden>
+          <h2>Como você classifica o atendimento da enfermagem?</h2>
+          <div class="choices scale" id="enfermagem"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="7" data-choice="medico" hidden>
+          <h2>Como você classifica o atendimento médico?</h2>
+          <div class="choices scale" id="medico"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="8" data-choice="limpeza" hidden>
+          <h2>Como você classifica a limpeza do hospital?</h2>
+          <div class="choices scale" id="limpeza"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="9" data-choice="agilidade" hidden>
+          <h2>Como você classifica a agilidade do atendimento?</h2>
+          <div class="choices scale" id="agilidade"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="10" data-choice="atencao" hidden>
+          <h2>Como você classifica a atenção e o respeito da equipe?</h2>
+          <div class="choices scale" id="atencao"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="11" data-choice="clareza" hidden>
+          <h2>Como você classifica a clareza das informações recebidas?</h2>
+          <div class="choices scale" id="clareza"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="12" data-choice="privacidade" hidden>
+          <h2>Como você classifica a privacidade durante o atendimento?</h2>
+          <div class="choices scale" id="privacidade"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="13" data-choice="conforto" hidden>
+          <h2>Como você classifica o conforto do local de atendimento?</h2>
+          <div class="choices scale" id="conforto"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="14" data-choice="sinalizacao" hidden>
+          <h2>Como você classifica a facilidade para encontrar o setor?</h2>
+          <div class="choices scale" id="sinalizacao"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="15" data-choice="orientacoes" hidden>
+          <h2>Como você classifica as orientações recebidas ao final do atendimento?</h2>
+          <div class="choices scale" id="orientacoes"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="16" data-choice="recomenda" hidden>
+          <h2>Você recomendaria nossos serviços a alguém?</h2>
+          <div class="choices pair" id="recomenda"></div>
+          <p class="error" data-error hidden></p>
+        </section>
+
+        <section class="card" data-step="17" hidden>
+          <h2>Sugestões?</h2>
+          <p class="hint">Se quiser, conte o que podemos melhorar. Este campo é opcional.</p>
+          <label class="field">
+            <span class="sr-only">Sugestões?</span>
+            <textarea name="sugestoes" rows="5" maxlength="2000"></textarea>
+          </label>
+        </section>
+
+        <div class="actions">
+          <button type="button" class="ghost" id="back" hidden>Voltar</button>
+          <button type="button" class="primary" id="next">Continuar</button>
+        </div>
+      </form>
+
+      <section class="card thanks" id="thanks" hidden>
+        <p class="mark" aria-hidden="true">✓</p>
+        <h2>Obrigado pela sua resposta</h2>
+        <p>Sua opinião foi enviada e vai ajudar o HMNSG a cuidar melhor de cada pessoa.</p>
+        <button type="button" class="ghost" id="again">Enviar outra resposta</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>Pesquisa de satisfação · HMNSG</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
